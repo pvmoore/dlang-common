@@ -1,6 +1,6 @@
 module _tests.test;
 
-public: 
+public:
 
 import std.stdio;
 import core.stdc.stdlib : malloc, calloc;
@@ -49,7 +49,7 @@ void main(string[] args) {
         case "BENCHMARK": {
             runBenchmarks();
 
-            debug writefln("WARNING!!! Running benchmarks in debug mode\n");  
+            debug writefln("WARNING!!! Running benchmarks in debug mode\n");
             return;
         }
         default:
@@ -75,7 +75,7 @@ void runTests() {
     scope(success) writeln("-- OK - All standard tests finished\n");
 
     static if(RUN_SUBSET) {
-        testUtils();
+        testContainers();
     } else {
 
         asm_test();
@@ -192,7 +192,7 @@ void testOptional() {
 
         // ifNotPresent
         o.ifNotPresent(() {
-            assert(false, "should not get here"); 
+            assert(false, "should not get here");
         });
 
         // orElseCompute
@@ -201,7 +201,7 @@ void testOptional() {
         assert(!call);
 
         // map
-        auto a = o.map!float((it) { 
+        auto a = o.map!float((it) {
             assert(it == value);
             return 3.0f;
         });
@@ -238,12 +238,12 @@ void testOptional() {
 
         // ifPresent
         o.ifPresent((it) {
-            assert(false, "should not get here");     
+            assert(false, "should not get here");
         });
 
         // ifNotPresent
         o.ifNotPresent(() {
-            call = true;       
+            call = true;
         });
         assert(call);
 
@@ -253,7 +253,7 @@ void testOptional() {
         assert(call);
 
         // map
-        auto a = o.map!float((it) { 
+        auto a = o.map!float((it) {
             assert(false, "should not get here");
             return 1.0f;
         });
@@ -295,9 +295,9 @@ void testOptional() {
     }
 
     {   // optional!class       // class is a nullable type
-        class A { 
-            int value; 
-            this(int value) { this.value = value; } 
+        class A {
+            int value;
+            this(int value) { this.value = value; }
 
             override ulong toHash() { return value; }
             override bool opEquals(Object other) { return value == (cast(A)other).value; }

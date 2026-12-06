@@ -22,6 +22,7 @@ import common.containers;
 import common.io;
 import common.utils;
 
+import _tests.bench.bench_array_utils;
 import _tests.bench.bench_map;
 import _tests.bench.bench_misc;
 import _tests.bench.bench_set;
@@ -30,6 +31,8 @@ import _tests.bench.bench_sparse_array;
 void runBenchmarks() {
     version(LDC) {
         writefln("Running benchmarks (LDC)");
+
+        // benchUtils();
 
         benchMap();
         //benchSet();
@@ -103,7 +106,7 @@ void executeBenchmarks(T)(Benchmark!T[] benchmarks) {
                 colour = Ansi.GREEN_BOLD;
             } else if(r.average == highest) {
                 colour = Ansi.RED;
-            } 
+            }
             ulong diff = r.average - lowest;
             string diffStr = diff == 0 ? "" : ansiWrap(" +%.5f (+%.1f%%)".format(diff/1_000_000.0, diff*100.0/lowest), Ansi.CYAN);
             writefln("%s%s", ansiWrap("  %25s : %.5f".format(r.name, r.average/1_000_000.0), colour), diffStr);

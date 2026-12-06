@@ -4,6 +4,7 @@ public:
 
 import common.containers.async_array;
 import common.containers.CircularBuffer;
+import common.containers.hashmap;
 import common.containers.List;
 import common.containers.Set;
 import common.containers.SparseArray;

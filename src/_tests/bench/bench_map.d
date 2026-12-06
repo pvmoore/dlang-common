@@ -19,7 +19,7 @@ void benchMap() {
     executeBenchmarks(getBenchmarks!Struct4(numKeys));
     executeBenchmarks(getBenchmarks!Struct8(numKeys));
     executeBenchmarks(getBenchmarks!Struct20(numKeys));
-    executeBenchmarks(getBenchmarks!StructToHash(numKeys)); 
+    executeBenchmarks(getBenchmarks!StructToHash(numKeys));
 }
 
 private:
@@ -44,7 +44,7 @@ struct StructToHash {
     uint c;
     uint d;
     uint e;
-    ulong toHash() { 
+    ulong toHash() {
         return djb2_hash(&this, StructToHash.sizeof);
     }
 }
@@ -122,6 +122,36 @@ final class UnorderedMapWrapper(T) : MapSubject!T {
         map = new UnorderedMap!(T, uint)(capacity, loadFactor);
     }
 }
+final class HashmapWrapper(T) : MapSubject!T {
+    ulong capacity;
+    float loadFactor;
+    hashmap!(T, uint) map;
+
+    this(ulong capacity = 16, float loadFactor = 0.75) {
+        this.capacity = capacity;
+        this.loadFactor = loadFactor;
+        reset();
+    }
+
+    string name() {
+        return "hashmap (%s, %.2f)".format(capacity, loadFactor);
+    }
+    void insert(T key, uint value) {
+        map[key] = value;
+    }
+    bool remove(T key) {
+        return map.remove(key) != 0;
+    }
+    uint* find(T key) {
+        return map.getPtr(key);
+    }
+    ulong size() {
+        return map.length();
+    }
+    void reset() {
+        map.clear();
+    }
+}
 //──────────────────────────────────────────────────────────────────────────────────────────────────
 abstract class MapTask(T) : BenchmarkTask!T {
 public:
@@ -140,13 +170,15 @@ public:
     final BenchmarkSubject!T[] getSubjects() {
         return [
             cast(BenchmarkSubject!T)new BuiltinMap!T(),
-            
+
             new UnorderedMapWrapper!(T)(16, 0.75),
             new UnorderedMapWrapper!(T)(16, 0.25),
             new UnorderedMapWrapper!(T)(16, 0.5),
             new UnorderedMapWrapper!(T)(16, 0.8),
             new UnorderedMapWrapper!(T)(16, 0.9),
-            new UnorderedMapWrapper!(T)(1024, 0.75),  
+            new UnorderedMapWrapper!(T)(1024, 0.75),
+            new HashmapWrapper!(T)(16, 0.75),
+            new HashmapWrapper!(T)(16, 0.75),
         ];
     }
     final string getFinalResult() {
@@ -154,7 +186,7 @@ public:
     }
 protected:
     MapSubject!T map;
-    T[] keys;   
+    T[] keys;
     ulong count;
 }
 final class InsertKeys(T) : MapTask!T {

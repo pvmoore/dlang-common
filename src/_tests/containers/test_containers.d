@@ -1,6 +1,7 @@
 module _tests.containers.test_containers;
 
 import common.containers;
+import _tests.containers.test_hashmap;
 import _tests.containers.test_set;
 import _tests.containers.test_sparse_array;
 import _tests.containers.test_unique_list;
@@ -9,7 +10,7 @@ import _tests.test;
 
 void testContainers() {
     static if(RUN_SUBSET) {
-        testUnorderedMap();
+        testHashmap();
     } else {
         testCircularBuffer();
         testList();
@@ -22,6 +23,7 @@ void testContainers() {
         testTreeList();
         testAsyncQueue();
         testUniqueList();
+        testHashmap();
     }
 }
 
@@ -487,7 +489,7 @@ void testStack() {
         writefln("║ Benchmark results");
         writefln("╚═════════════════════════════════════════════════════════════════════");
         StopWatch watch = StopWatch(AutoStart.yes);
-        
+
         auto s = new Stack!int();
         for(auto i=0; i<1_000_000; i++) {
             s.push(i);
@@ -498,7 +500,7 @@ void testStack() {
         watch.stop();
         writefln("Took %s millis", watch.peek().total!"nsecs"/1000000.0);
 
-        
+
     }
 }
 void testTreeList() {
